@@ -1,0 +1,55 @@
+{
+  "uuid": "2a04329b-a04a-404d-bb74-70cf6b2edbc2",
+  "historyId": "7781a0c583b087d16c07676f0765687f",
+  "testCaseId": "[engine:junit-jupiter]/[class:ru.mts.itmo.finalwork.UnitStudentTest]/[method:UT03_invalidQuantityDoesNotWrite()]",
+  "testCaseName": "UT03: При нулевом количестве сервис не обращается к репозиторию",
+  "fullName": "ru.mts.itmo.finalwork.UnitStudentTest.UT03_invalidQuantityDoesNotWrite",
+  "labels": [
+    {
+      "name": "tag",
+      "value": "assignment"
+    },
+    {
+      "name": "tag",
+      "value": "unit"
+    },
+    {
+      "name": "junit.platform.uniqueid",
+      "value": "[engine:junit-jupiter]/[class:ru.mts.itmo.finalwork.UnitStudentTest]/[method:UT03_invalidQuantityDoesNotWrite()]"
+    },
+    {
+      "name": "framework",
+      "value": "junit-platform"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "package",
+      "value": "ru.mts.itmo.finalwork.UnitStudentTest"
+    },
+    {
+      "name": "testClass",
+      "value": "ru.mts.itmo.finalwork.UnitStudentTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "UT03_invalidQuantityDoesNotWrite"
+    },
+    {
+      "name": "suite",
+      "value": "ru.mts.itmo.finalwork.UnitStudentTest"
+    }
+  ],
+  "links": [],
+  "name": "UT03: При нулевом количестве сервис не обращается к репозиторию",
+  "status": "passed",
+  "stage": "finished",
+  "description": "",
+  "steps": [],
+  "attachments": [],
+  "parameters": [],
+  "start": 1797283524866,
+  "stop": 1797283526017
+}

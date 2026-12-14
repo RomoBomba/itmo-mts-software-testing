@@ -1,10 +1,10 @@
-# Решение о выпуске итоговый отчёт
+# Решение о выпуске учебного магазина
 
 Автор: Шевцов Роман Сергеевич \
-Дата: 14.12.2026 \
+Дата: 14–15.12.2026 \
 Приложение: Учебный магазин 1.0.0 \
 Репозиторий: https://github.com/RomoBomba/itmo-mts-software-testing/tree/final-project \
-Проверенная версия в CI: [`1d830ed9722cc5158b3ab268bb33739b101b81db`](https://github.com/RomoBomba/itmo-mts-software-testing/commit/1d830ed9722cc5158b3ab268bb33739b101b81db).
+Коммит для сравнения двух исходов CI — [`1d830ed9722cc5158b3ab268bb33739b101b81db`](https://github.com/RomoBomba/itmo-mts-software-testing/commit/1d830ed9722cc5158b3ab268bb33739b101b81db).
 
 ## Окружение
 
@@ -16,7 +16,25 @@
 - База данных: H2 2.3.232 (in-memory)
 - CI: GitHub Actions (согласовано с преподавателем)
 
-Рабочее время по этапам, включая отладку: 5 часов
+## Время работы по этапам
+
+По отметкам времени от начала работы до коммита с решением о выпуске прошло около **3 ч 20 мин**. В это время вошли подготовка окружения, отладка и ожидание CI. После подготовки до коммита прошло **2 ч 51 мин**.
+
+| Этап | Работа | Время по Москве | Минуты |
+|---|---|---|---:|
+| 0 | Подготовка проекта и проверка окружения | 23:07–23:36 | 29 |
+| 1 | Знакомство с магазином и первичная проверка сценариев | 23:36–23:50 | 14 |
+| 2 | Тестовые данные, риски и трассировка требований | 23:50–00:08 | 18 |
+| 3 | Реализация и отладка автотестов | 00:08–00:22 | 14 |
+| 4–5 | Повторные прогоны, smoke и настройка CI | 00:22–01:06 | 44 |
+| 6 | Проверка артефактов CI, исследование и оформление находок | 01:06–01:53 | 47 |
+| 7 | Нагрузочный эксперимент | 01:53–02:00 | 7 |
+| 8 | Расчёт и проверка метрик | 02:00–02:07 | 7 |
+| 9 | Связь с темами курса | 02:07–02:21 | 14 |
+| 10 | Решение о выпуске | 02:21–02:27 | 6 |
+| | **Итого** | **14.12, 23:07 — 15.12, 02:27** | **200** |
+
+Границы этапов приблизительные. 
 
 ## Проверка окружения
 
@@ -30,7 +48,7 @@
 - Код завершения: 0
 - Allure-отчёт успешно сформирован и открыт.
 
-Результаты прогона сохранены в [summary.properties](artifacts/preflight_1797280435633/summary.properties).
+Результаты прогона сохранены в [summary.properties](evidence/runs/preflight/summary.properties).
 
 ## Критерии и риски
 
@@ -51,7 +69,7 @@
 
 ### Трассировка требований
 
-Результаты автотестов подтверждены двумя полными прогонами на `4481d4a`. [JUnit XML второго прогона](artifacts/full_1797283553755/surefire-reports/) содержит результаты по классам и ID. Номера со знаком № отсылают к полю `seq` в [журнале исследования](evidence/exploration/journal.jsonl) на `1d830ed`. Результат «С замечанием» указывает на расхождение в интерфейсе, для которого нужно уточнить требование.
+Результаты автотестов подтверждены двумя полными прогонами на `4481d4a`. [JUnit XML второго прогона](evidence/runs/full2/junit.xml) содержит результаты по классам и ID. Номера со знаком № отсылают к полю `seq` в [журнале исследования](evidence/exploration/journal.jsonl) на `1d830ed`. Результат «С замечанием» указывает на расхождение в интерфейсе, для которого нужно уточнить требование.
 
 | AC | Данные и техника | Автотест или дополнительная проверка | Результат и свидетельство | Ограничения |
 |---|---|---|---|---|
@@ -101,7 +119,7 @@
 
 ## Воспроизводимость, стабильность и регресс
 
-Локальные измерения проведены 15.12.2026 на Windows 11 в одной среде на коммите [4481d4a](https://github.com/RomoBomba/itmo-mts-software-testing/commit/4481d4ab591b9fb1b6583b018f06bd63590167b1). Запуск из корня проекта через `java tools/RunChecks.java <режим>`. Перед каждым прогоном Maven очищает `target/` командой `clean`. Сводки, XML и Allure хранятся отдельно в `artifacts/`. Ссылки на них доступны в локальной копии с результатами.
+Локальные измерения проведены 15.12.2026 на Windows 11 в одной среде на коммите [4481d4a](https://github.com/RomoBomba/itmo-mts-software-testing/commit/4481d4ab591b9fb1b6583b018f06bd63590167b1). Запуск из корня проекта через `java tools/RunChecks.java <режим>`. Перед каждым прогоном Maven очищает `target/` командой `clean`. Сводки, JUnit XML и данные Allure для повторной сборки отчётов доступны в репозитории. [Инструкция по просмотру](README.md#сохранённые-результаты) описывает подготовку файлов и запуск Allure.
 
 Каждый интеграционный тест создаёт свой `TestSupport` с новой H2 и случайным портом. Заказ подготавливается в самом тесте. Конструкция try-with-resources закрывает SQL-ресурсы и `TestSupport`, который закрывает браузер и Playwright, HTTP-клиент, сервер и соединение с H2. В UI используются ожидания Playwright без фиксированных пауз.
 
@@ -115,15 +133,15 @@
 
 | Прогон / SHA | Режим и среда | Выполнено | Passed | Failed/Error | Skipped | Секунды | Исходные результаты и Allure |
 |---|---|---:|---:|---:|---:|---:|---|
-| Full 1 / 4481d4a | full, Windows 11 | 14 | 14 | 0 | 0 | 18,433 | [Сводка](artifacts/full_1797283507862/summary.properties) · [XML](artifacts/full_1797283507862/surefire-reports/) · [Allure](artifacts/full_1797283507862/site/allure-maven-plugin/index.html) |
-| Full 2 / 4481d4a | full, Windows 11 | 14 | 14 | 0 | 0 | 18,441 | [Сводка](artifacts/full_1797283553755/summary.properties) · [XML](artifacts/full_1797283553755/surefire-reports/) · [Allure](artifacts/full_1797283553755/site/allure-maven-plugin/index.html) |
-| Smoke / 4481d4a | smoke, Windows 11 | 4 | 4 | 0 | 0 | 15,659 | [Сводка](artifacts/smoke_1797283581311/summary.properties) · [XML](artifacts/smoke_1797283581311/surefire-reports/) · [Allure](artifacts/smoke_1797283581311/site/allure-maven-plugin/index.html) |
-| CI / 1d830ed | failure, Ubuntu 24.04 | 14 | 13 | 1 | 0 | 17,341 | [Задание №2](https://github.com/RomoBomba/itmo-mts-software-testing/actions/runs/49398081147/job/152040029395) · [Архив GitHub](https://github.com/RomoBomba/itmo-mts-software-testing/actions/runs/49398081147/artifacts/16812936276) · [Локальный ZIP](artifacts/ci/1d830ed/failure.zip) |
-| CI / 1d830ed | full, Ubuntu 24.04 | 14 | 14 | 0 | 0 | 18,143 | [Задание №3](https://github.com/RomoBomba/itmo-mts-software-testing/actions/runs/49403146584/job/152058138946) · [Архив GitHub](https://github.com/RomoBomba/itmo-mts-software-testing/actions/runs/49403146584/artifacts/16815516367) · [Локальный ZIP](artifacts/ci/1d830ed/full.zip) |
+| Full 1 / 4481d4a | full, Windows 11 | 14 | 14 | 0 | 0 | 18,433 | [Сводка](evidence/regression/full_1797283507862.properties) · [XML](evidence/runs/full1/junit.xml) · [Данные Allure](evidence/runs/full1/allure-results) |
+| Full 2 / 4481d4a | full, Windows 11 | 14 | 14 | 0 | 0 | 18,441 | [Сводка](evidence/regression/full_1797283553755.properties) · [XML](evidence/runs/full2/junit.xml) · [Данные Allure](evidence/runs/full2/allure-results) |
+| Smoke / 4481d4a | smoke, Windows 11 | 4 | 4 | 0 | 0 | 15,659 | [Сводка](evidence/regression/smoke_1797283581311.properties) · [XML](evidence/runs/smoke/junit.xml) · [Данные Allure](evidence/runs/smoke/allure-results) |
+| CI / 1d830ed | failure, Ubuntu 24.04 | 14 | 13 | 1 | 0 | 17,341 | [Задание №2](https://github.com/RomoBomba/itmo-mts-software-testing/actions/runs/49398081147/job/152040029395) · [Архив GitHub](https://github.com/RomoBomba/itmo-mts-software-testing/actions/runs/49398081147/artifacts/16812936276) · [Сводка и XML](evidence/runs/ci-failure) |
+| CI / 1d830ed | full, Ubuntu 24.04 | 14 | 14 | 0 | 0 | 18,143 | [Задание №3](https://github.com/RomoBomba/itmo-mts-software-testing/actions/runs/49403146584/job/152058138946) · [Архив GitHub](https://github.com/RomoBomba/itmo-mts-software-testing/actions/runs/49403146584/artifacts/16815516367) · [Сводка и XML](evidence/runs/ci-full) |
 
 В full входят 10 самостоятельных сценариев и 3 технических теста. UT02 выполняется на двух наборах данных, поэтому в full 14 исполнений, а в smoke 4 исполнения трёх сценариев. Время взято из `seconds` и не включает генерацию Allure.
 
-**Контролируемое падение локально.** На том же SHA в режиме `failure` выполнены 14 проверок за 18,980 с. Прошли 13, упал только `EnvironmentTest.pipelineSignal`, пропусков нет. Код завершения 1, код генерации Allure 0. Сохранены [сводка](artifacts/failure_1797283480130/summary.properties) и [XML с причиной падения](artifacts/failure_1797283480130/surefire-reports/TEST-ru.mts.itmo.finalwork.EnvironmentTest.xml). Следующий обычный запуск Full 1 прошёл успешно.
+**Контролируемое падение локально.** На том же SHA в режиме `failure` выполнены 14 проверок за 18,980 с. Прошли 13, упал только `EnvironmentTest.pipelineSignal`, пропусков нет. Код завершения 1, код генерации Allure 0. Сохранены [сводка](evidence/runs/failure/summary.properties) и [XML с причиной падения](evidence/runs/failure/junit.xml). Следующий обычный запуск Full 1 прошёл успешно.
 
 **Правило регресса.** На PR в `final-project` выполняется smoke. После изменения конкретного компонента локально запускается соответствующий класс, при push в ветку выполняется full. Для регулярной проверки предлагается ночной full, расписание пока не настроено. Перед релизом нужен зелёный full на сдаваемом SHA. Автор изменений проверяет причину каждого сбоя. До возможного CD дополнительно требуется оценить незакрытые дефекты и остаточные риски. Деплой не выполняется.
 

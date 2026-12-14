@@ -1,0 +1,59 @@
+{
+  "uuid": "c5f7a9b7-51f4-49b3-bba8-dc9877e26371",
+  "historyId": "fdc406f49820f250657a6f89c2daad22",
+  "testCaseId": "[engine:junit-jupiter]/[class:ru.mts.itmo.finalwork.ApiStudentTest]/[method:API03_anotherUserCannotRead()]",
+  "testCaseName": "API03: Борис не может прочитать заказ Алисы",
+  "fullName": "ru.mts.itmo.finalwork.ApiStudentTest.API03_anotherUserCannotRead",
+  "labels": [
+    {
+      "name": "tag",
+      "value": "smoke"
+    },
+    {
+      "name": "tag",
+      "value": "assignment"
+    },
+    {
+      "name": "tag",
+      "value": "api"
+    },
+    {
+      "name": "junit.platform.uniqueid",
+      "value": "[engine:junit-jupiter]/[class:ru.mts.itmo.finalwork.ApiStudentTest]/[method:API03_anotherUserCannotRead()]"
+    },
+    {
+      "name": "framework",
+      "value": "junit-platform"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "package",
+      "value": "ru.mts.itmo.finalwork.ApiStudentTest"
+    },
+    {
+      "name": "testClass",
+      "value": "ru.mts.itmo.finalwork.ApiStudentTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "API03_anotherUserCannotRead"
+    },
+    {
+      "name": "suite",
+      "value": "ru.mts.itmo.finalwork.ApiStudentTest"
+    }
+  ],
+  "links": [],
+  "name": "API03: Борис не может прочитать заказ Алисы",
+  "status": "passed",
+  "stage": "finished",
+  "description": "",
+  "steps": [],
+  "attachments": [],
+  "parameters": [],
+  "start": 1797283560204,
+  "stop": 1797283561117
+}

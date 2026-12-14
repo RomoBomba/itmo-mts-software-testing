@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites tests="14" failures="0" errors="0" skipped="0">
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.ApiStudentTest" time="0.205" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="API03_anotherUserCannotRead" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.072" />
+    <testcase name="API02_invalidQuantityIsRejected" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.056" />
+    <testcase name="API01_createOrderOverHttp" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.062" />
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.DbStudentTest" time="0.039" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="DB01_savedOrderHasExpectedColumns" classname="ru.mts.itmo.finalwork.DbStudentTest" time="0.01" />
+    <testcase name="DB02_databaseRejectsInvalidQuantity" classname="ru.mts.itmo.finalwork.DbStudentTest" time="0.016" />
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.EnvironmentTest" time="0.704" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="httpAndRealDatabase" classname="ru.mts.itmo.finalwork.EnvironmentTest" time="0.174" />
+    <testcase name="pipelineSignal" classname="ru.mts.itmo.finalwork.EnvironmentTest" time="0.002" />
+    <testcase name="browserCanOpenApplication" classname="ru.mts.itmo.finalwork.EnvironmentTest" time="0.505" />
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.UiStudentTest" time="10.427" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="UI02_showServerValidationError" classname="ru.mts.itmo.finalwork.UiStudentTest" time="9.403" />
+    <testcase name="UI01_createAndCancelInBrowser" classname="ru.mts.itmo.finalwork.UiStudentTest" time="0.934" />
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.UnitStudentTest" time="0.935" tests="4" errors="0" skipped="0" failures="0">
+    <testcase name="UT02_discountBoundary(int, int)[1]" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.016" />
+    <testcase name="UT02_discountBoundary(int, int)[2]" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.001" />
+    <testcase name="UT01_oneItemPrice" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.0" />
+    <testcase name="UT03_invalidQuantityDoesNotWrite" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.858" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,65 @@
+{
+  "uuid": "0ef2b25c-005d-460b-bf92-3a2308bda285",
+  "historyId": "a41f91d8d0ecbfc55116c2a9cd270cfd",
+  "testCaseId": "[engine:junit-jupiter]/[class:ru.mts.itmo.finalwork.UnitStudentTest]/[test-template:UT02_discountBoundary(int, int)]",
+  "testCaseName": "UT02: Скидка действует с трёх единиц",
+  "fullName": "ru.mts.itmo.finalwork.UnitStudentTest.UT02_discountBoundary",
+  "labels": [
+    {
+      "name": "tag",
+      "value": "smoke"
+    },
+    {
+      "name": "tag",
+      "value": "assignment"
+    },
+    {
+      "name": "tag",
+      "value": "unit"
+    },
+    {
+      "name": "junit.platform.uniqueid",
+      "value": "[engine:junit-jupiter]/[class:ru.mts.itmo.finalwork.UnitStudentTest]/[test-template:UT02_discountBoundary(int, int)]/[test-template-invocation:#2]"
+    },
+    {
+      "name": "framework",
+      "value": "junit-platform"
+    },
+    {
+      "name": "language",
+      "value": "java"
+    },
+    {
+      "name": "package",
+      "value": "ru.mts.itmo.finalwork.UnitStudentTest"
+    },
+    {
+      "name": "testClass",
+      "value": "ru.mts.itmo.finalwork.UnitStudentTest"
+    },
+    {
+      "name": "testMethod",
+      "value": "UT02_discountBoundary"
+    },
+    {
+      "name": "suite",
+      "value": "ru.mts.itmo.finalwork.UnitStudentTest"
+    }
+  ],
+  "links": [],
+  "name": "UT02: Скидка действует с трёх единиц Количество 3, сумма 2700 рублей",
+  "status": "passed",
+  "stage": "finished",
+  "description": "",
+  "steps": [],
+  "attachments": [],
+  "parameters": [
+    {
+      "name": "UniqueId",
+      "value": "[engine:junit-jupiter]/[class:ru.mts.itmo.finalwork.UnitStudentTest]/[test-template:UT02_discountBoundary(int, int)]/[test-template-invocation:#2]",
+      "mode": "hidden"
+    }
+  ],
+  "start": 1797283596746,
+  "stop": 1797283596747
+}

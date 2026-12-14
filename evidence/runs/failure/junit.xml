@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites tests="14" failures="1" errors="0" skipped="0">
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.ApiStudentTest" time="1.106" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="API03_anotherUserCannotRead" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.909" />
+    <testcase name="API02_invalidQuantityIsRejected" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.024" />
+    <testcase name="API01_createOrderOverHttp" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.025" />
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.DbStudentTest" time="0.06" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="DB01_savedOrderHasExpectedColumns" classname="ru.mts.itmo.finalwork.DbStudentTest" time="0.016" />
+    <testcase name="DB02_databaseRejectsInvalidQuantity" classname="ru.mts.itmo.finalwork.DbStudentTest" time="0.023" />
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.EnvironmentTest" time="7.185" tests="3" errors="0" skipped="0" failures="1">
+    <testcase name="httpAndRealDatabase" classname="ru.mts.itmo.finalwork.EnvironmentTest" time="0.022" />
+    <testcase name="pipelineSignal" classname="ru.mts.itmo.finalwork.EnvironmentTest" time="0.007">
+      <failure message="Контролируемое падение CI: demo.fail=true ==&gt; expected: &lt;false&gt; but was: &lt;true&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: Контролируемое падение CI: demo.fail=true ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ru.mts.itmo.finalwork.EnvironmentTest.pipelineSignal(EnvironmentTest.java:15)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+    </testcase>
+    <testcase name="browserCanOpenApplication" classname="ru.mts.itmo.finalwork.EnvironmentTest" time="7.136" />
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.UiStudentTest" time="2.226" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="UI02_showServerValidationError" classname="ru.mts.itmo.finalwork.UiStudentTest" time="0.912" />
+    <testcase name="UI01_createAndCancelInBrowser" classname="ru.mts.itmo.finalwork.UiStudentTest" time="1.302" />
+  </testsuite>
+  <testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.UnitStudentTest" time="1.5" tests="4" errors="0" skipped="0" failures="0">
+    <testcase name="UT02_discountBoundary(int, int)[1]" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.016" />
+    <testcase name="UT02_discountBoundary(int, int)[2]" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.001" />
+    <testcase name="UT01_oneItemPrice" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="0.001" />
+    <testcase name="UT03_invalidQuantityDoesNotWrite" classname="ru.mts.itmo.finalwork.UnitStudentTest" time="1.395" />
+  </testsuite>
+</testsuites>
