@@ -1,0 +1,65 @@
+name: Final project
+run-name: "${{ github.ref_name }} · ${{ github.event_name }}"
+
+on:
+  push:
+    branches: [final-project]
+    tags: ['final-failure-*', 'final-full-*']
+  pull_request:
+    branches: [final-project]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CHECK_MODE: ${{ github.event_name == 'pull_request' && 'smoke' || startsWith(github.ref, 'refs/tags/final-failure-') && 'failure' || 'full' }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Prepare Chromium
+        run: |
+          mvn -version
+          mvn -B -ntp test-compile exec:java \
+            -Dexec.mainClass=com.microsoft.playwright.CLI \
+            -Dexec.args="install --with-deps chromium"
+
+      - name: Run ${{ env.CHECK_MODE }} tests
+        run: java tools/RunChecks.java "$CHECK_MODE"
+
+      - name: Save run details
+        if: always()
+        run: |
+          mkdir -p artifacts
+          {
+            echo "sha=$GITHUB_SHA"
+            echo "ref=$GITHUB_REF"
+            echo "mode=$CHECK_MODE"
+            echo "run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+          } > artifacts/ci.properties
+          for summary in artifacts/"${CHECK_MODE}"_*/summary.properties; do
+            if [ -f "$summary" ]; then
+              sed 's/^/    /' "$summary" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+
+      - name: Upload JUnit, Allure and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.CHECK_MODE }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
