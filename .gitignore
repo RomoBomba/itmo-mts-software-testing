@@ -5,3 +5,4 @@ artifacts/
 .idea/
 *.iml
 .DS_Store
+.allure/
