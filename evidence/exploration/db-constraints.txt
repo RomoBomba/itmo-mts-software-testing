@@ -1,0 +1,12 @@
+2026-12-15T01:36:58.408011600+03:00[Europe/Moscow]
+TestSupport / H2 2.3.232 (2024-08-11)
+INSERT INTO orders (id, owner, title, quantity, total_rub, status) VALUES (?, 'alice', 'Книга', ?, ?, ?)
+A 1 1000 NEW  expected=OK actual=OK
+B 5 4500 CANCELLED  expected=OK actual=OK
+C 0 1000 NEW  expected=23513 actual=23513
+D 6 1000 NEW  expected=23513 actual=23513
+E 1 1000 PAID  expected=23513 actual=23513
+A 2 2000 NEW  expected=23505 actual=23505
+SELECT id, quantity, total_rub, status FROM orders ORDER BY id
+A 1 1000 NEW
+B 5 4500 CANCELLED
